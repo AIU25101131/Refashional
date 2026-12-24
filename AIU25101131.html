@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re-Fashional | Sustainable Upcycled Fashion & Redesign Services</title>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B4332',
+            sage: '#40916C',
+            cream: '#F8F9F4',
+            denim: '#3D5A80',
+            charcoal: '#222823',
+            softmint: '#E8F1EC',
+            sand: '#E9ECE4'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle animations and scrollbar styling */
+    body {
+      background-color: #F8F9F4;
+      color: #222823;
+      font-family: 'Inter', sans-serif;
+    }
+    .product-card:hover .product-svg-wrap {
+      transform: scale(1.04);
+    }
+    .product-svg-wrap {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cart-drawer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-fade {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage selection:text-white">
+
+  <!-- ==================== 1. HEADER & STICKY NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-cream shadow-sm group-hover:bg-sage transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L9 6H4l2 14h12l2-14h-5l-3-4z"></path>
+              <path d="M9 12c1.5 2 4.5 2 6 0"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-xl md:text-2xl text-forest tracking-tight block leading-none">Re-Fashional</span>
+            <span class="text-[10px] uppercase tracking-widest text-sage font-semibold block mt-0.5">Upcycled Fashion • AIU</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+          <a href="#home" class="text-sm font-medium text-charcoal hover:text-forest transition-colors">Home</a>
+          <a href="#about" class="text-sm font-medium text-charcoal hover:text-forest transition-colors">About Us</a>
+          <a href="#products" class="text-sm font-medium text-charcoal hover:text-forest transition-colors">Products</a>
+          <a href="#contact" class="text-sm font-medium text-charcoal hover:text-forest transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Cart Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button id="openCartBtn" type="button" class="relative flex items-center gap-2 bg-forest hover:bg-sage text-cream px-4 py-2.5 rounded-full text-sm font-medium transition-colors shadow-sm" aria-label="Open Shopping Cart">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-cream text-forest rounded-full">0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-forest hover:bg-softmint transition-colors" aria-label="Toggle Menu">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <nav id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-forest/10 space-y-1" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal hover:bg-softmint hover:text-forest">Home</a>
+        <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal hover:bg-softmint hover:text-forest">About Us</a>
+        <a href="#products" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal hover:bg-softmint hover:text-forest">Products</a>
+        <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal hover:bg-softmint hover:text-forest">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HOME PAGE (#home) ==================== -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-cream via-softmint to-sand pt-12 pb-16 md:pt-20 md:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/10 text-forest text-xs font-semibold tracking-wide uppercase">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              Alor Setar, Kedah • Sustainable Social Business
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-forest leading-tight">
+              Give Old Garments a <span class="italic text-denim">New Purpose.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-charcoal/80 max-w-2xl leading-relaxed">
+              Re-Fashional transforms unwanted clothing into stylish upcycled fashion, handmade denim accessories, and customised redesigns—championing environmental sustainability and frugal spending for AIU students and our local community.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#products" class="inline-flex items-center justify-center gap-2 bg-forest hover:bg-sage text-cream font-semibold px-7 py-3.5 rounded-full shadow-md transition-all">
+                Shop Upcycled
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"></path></svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-denim hover:text-white text-denim border border-denim/30 font-semibold px-7 py-3.5 rounded-full shadow-sm transition-all">
+                Redesign Service
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Visual Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-forest/10 relative">
+              <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-denim/15 via-softmint to-forest/10 flex items-center justify-center overflow-hidden p-4">
+                <!-- Stylized Hero SVG Illustration: Upcycled Denim & Eco Leaf -->
+                <svg viewBox="0 0 360 270" class="w-full h-full" aria-label="Illustration of upcycled denim fashion and sustainability">
+                  <rect x="20" y="20" width="320" height="230" rx="20" fill="#F8F9F4" stroke="#1B4332" stroke-opacity="0.12" stroke-width="2"/>
+                  <!-- Denim Tote / Garment shape -->
+                  <path d="M115 90 C115 55, 165 55, 165 90" fill="none" stroke="#3D5A80" stroke-width="9" stroke-linecap="round"/>
+                  <rect x="90" y="88" width="100" height="120" rx="14" fill="#3D5A80"/>
+                  <rect x="104" y="104" width="72" height="88" rx="8" fill="#4E6E96" stroke="#F8F9F4" stroke-dasharray="4 4" stroke-width="2"/>
+                  <!-- Patchwork details -->
+                  <rect x="114" y="116" width="24" height="24" rx="4" fill="#40916C"/>
+                  <rect x="142" y="140" width="24" height="24" rx="4" fill="#E9ECE4"/>
+                  <circle cx="126" cy="166" r="10" fill="#1B4332"/>
+                  <!-- Leaf badge -->
+                  <g transform="translate(205, 78)">
+                    <circle cx="48" cy="48" r="46" fill="#1B4332"/>
+                    <path d="M48 20 C68 20, 74 44, 58 64 C46 78, 30 70, 28 52 C26 34, 36 20, 48 20 Z" fill="#40916C"/>
+                    <path d="M48 24 L42 66" stroke="#F8F9F4" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M46 42 L58 34" stroke="#F8F9F4" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                  <!-- Tag -->
+                  <g transform="translate(202, 184)">
+                    <rect x="0" y="0" width="110" height="36" rx="18" fill="#E8F1EC" stroke="#40916C" stroke-width="1.5"/>
+                    <text x="55" y="22" text-anchor="middle" fill="#1B4332" font-size="12" font-weight="700" font-family="Inter, sans-serif">3R UPCYCLED</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="mt-5 flex items-center justify-between text-xs sm:text-sm">
+                <div>
+                  <p class="font-bold text-forest">Student-Friendly Pricing</p>
+                  <p class="text-charcoal/70">Pieces starting from RM 12.00</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-softmint text-forest font-semibold">Zero Waste Focus</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Highlights / Metrics Bar -->
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div class="bg-white/90 rounded-2xl p-5 border border-forest/10 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-softmint text-forest flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-forest text-sm sm:text-base">3R Practices</h3>
+              <p class="text-xs sm:text-sm text-charcoal/70">Reduce, Reuse &amp; Redesign old textiles</p>
+            </div>
+          </div>
+
+          <div class="bg-white/90 rounded-2xl p-5 border border-forest/10 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-denim/10 text-denim flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"></path></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-forest text-sm sm:text-base">Landfill Diversion</h3>
+              <p class="text-xs sm:text-sm text-charcoal/70">Keeping garments out of local waste</p>
+            </div>
+          </div>
+
+          <div class="bg-white/90 rounded-2xl p-5 border border-forest/10 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-softmint text-sage flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-forest text-sm sm:text-base">Frugal Spending</h3>
+              <p class="text-xs sm:text-sm text-charcoal/70">Affordable slow fashion for students</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT US (#about) ==================== -->
+    <section id="about" class="py-16 md:py-24 bg-white border-y border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Section Header -->
+        <div class="max-w-3xl mx-auto text-center space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-sage">Our Mission &amp; Purpose</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">About Re-Fashional</h2>
+          <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">
+            Re-Fashional is a sustainable fashion social business established to address the growing problem of clothing waste. We collect unwanted garments, sort and clean suitable fabrics, and transform them into unique, affordable fashion items or customised redesigns—extending garment lifespans without waste.
+          </p>
+        </div>
+
+        <!-- The Environmental Problem Stats Grid -->
+        <div class="bg-forest text-cream rounded-3xl p-6 sm:p-10 shadow-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-emerald-300">Why We Exist</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1">The Environmental Cost of Fast Fashion</h3>
+            </div>
+            <p class="text-sm text-cream/80 max-w-md">
+              Discarded textiles languish in landfills for years, releasing methane gas (4× the global warming impact of CO₂) and leaching harsh industrial chemicals.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+              <p class="font-serif text-3xl font-bold text-emerald-300">3rd</p>
+              <p class="text-sm font-semibold mt-1">Largest Global Polluter</p>
+              <p class="text-xs text-cream/75 mt-1">Fast fashion drives massive annual clothing waste and land degradation.</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+              <p class="font-serif text-3xl font-bold text-emerald-300">10%</p>
+              <p class="text-sm font-semibold mt-1">Greenhouse Gas Emissions</p>
+              <p class="text-xs text-cream/75 mt-1">Projected to rise over 50% by 2030 if consumption continues unchecked.</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+              <p class="font-serif text-3xl font-bold text-emerald-300">1.2B</p>
+              <p class="text-sm font-semibold mt-1">Tonnes of CO₂ / Year</p>
+              <p class="text-xs text-cream/75 mt-1">Generated alongside soil erosion from chemical-heavy cotton farming.</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+              <p class="font-serif text-3xl font-bold text-emerald-300">8,000+</p>
+              <p class="text-sm font-semibold mt-1">Chemicals &amp; AZO Dyes</p>
+              <p class="text-xs text-cream/75 mt-1">Harsh manufacturing dyes linked to allergies and skin irritation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Our Solutions & Target Customers -->
+        <div class="grid lg:grid-cols-2 gap-8">
+          <!-- Solutions -->
+          <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-forest/10 space-y-5">
+            <h3 class="font-serif text-2xl font-bold text-forest">Our Core Solutions</h3>
+            <div class="space-y-4">
+              <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-xl bg-sage/15 text-sage font-bold flex items-center justify-center shrink-0">01</div>
+                <div>
+                  <h4 class="font-bold text-forest">Promoting Sustainable Fashion Design</h4>
+                  <p class="text-sm text-charcoal/80 mt-1">Turning old jeans, shirts, and veils into fresh accessories and statement pieces with meaningful social slogans—keeping textiles out of landfills.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-xl bg-denim/15 text-denim font-bold flex items-center justify-center shrink-0">02</div>
+                <div>
+                  <h4 class="font-bold text-forest">Promoting Frugal Spending Among Students</h4>
+                  <p class="text-sm text-charcoal/80 mt-1">Offering a “more for less” value proposition compared to expensive retail outlets, helping campus students save money while embracing slow fashion.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Customers -->
+          <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-forest/10 space-y-5">
+            <h3 class="font-serif text-2xl font-bold text-forest">Who We Serve</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl p-5 border border-forest/10">
+                <span class="inline-block px-2.5 py-1 rounded-full bg-softmint text-forest text-[11px] font-bold uppercase mb-2">Profile 1</span>
+                <h4 class="font-bold text-forest text-sm">AIU College Students</h4>
+                <p class="text-xs text-charcoal/75 mt-1 leading-relaxed">Ages 18–28 at Albukhary International University. Income ≤ RM450. Creative, trend-conscious, pop-culture loving, and seeking affordable promos.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-5 border border-forest/10">
+                <span class="inline-block px-2.5 py-1 rounded-full bg-denim/10 text-denim text-[11px] font-bold uppercase mb-2">Profile 2</span>
+                <h4 class="font-bold text-forest text-sm">Suburban Shoppers</h4>
+                <p class="text-xs text-charcoal/75 mt-1 leading-relaxed">Early 30s lecturers and families in Alor Setar, Kedah. Income ~RM2,000. Green-minded, community-oriented, and focused on healthy lifestyles.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Indicators -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-softmint rounded-2xl p-6 text-center border border-sage/20">
+            <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Impact Indicator 1</p>
+            <p class="font-serif text-3xl font-bold text-forest">185 kg+</p>
+            <p class="text-sm text-charcoal/80 mt-1">Total Weight of Old Clothes Collected</p>
+          </div>
+          <div class="bg-softmint rounded-2xl p-6 text-center border border-sage/20">
+            <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Impact Indicator 2</p>
+            <p class="font-serif text-3xl font-bold text-forest">120+</p>
+            <p class="text-sm text-charcoal/80 mt-1">Marketable Upcycled Designs Made</p>
+          </div>
+          <div class="bg-softmint rounded-2xl p-6 text-center border border-sage/20">
+            <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Impact Indicator 3</p>
+            <p class="font-serif text-3xl font-bold text-forest">340+</p>
+            <p class="text-sm text-charcoal/80 mt-1">Student &amp; Community Orders Fulfilled</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PRODUCTS SECTION (#products) ==================== -->
+    <section id="products" class="py-16 md:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header & Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sage">Frugal &amp; One-of-a-Kind</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1">Our Upcycled Collection</h2>
+            <p class="text-sm text-charcoal/75 mt-2 max-w-xl">Click any item to view full details, materials used, and sustainability impact—or add it directly to your cart.</p>
+          </div>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div id="categoryFilters" class="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Product Categories">
+          <button data-category="All" class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-forest text-cream shadow-sm transition-all">All</button>
+          <button data-category="Upcycled Clothing" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal border border-forest/15 hover:border-forest transition-all">Upcycled Clothing</button>
+          <button data-category="Fashion Accessories" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal border border-forest/15 hover:border-forest transition-all">Fashion Accessories</button>
+          <button data-category="Upcycled Bags" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal border border-forest/15 hover:border-forest transition-all">Upcycled Bags</button>
+          <button data-category="Upcycled Veils" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal border border-forest/15 hover:border-forest transition-all">Upcycled Veils</button>
+          <button data-category="Customised Items" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal border border-forest/15 hover:border-forest transition-all">Customised Items</button>
+        </div>
+
+        <!-- Responsive Product Grid (Populated via JavaScript) -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Cards rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CONTACT & REDESIGN FORM (#contact) ==================== -->
+    <section id="contact" class="py-16 md:py-24 bg-white border-t border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Contact Information -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sage">Get In Touch</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1">Contact &amp; Redesign Enquiries</h2>
+              <p class="text-sm sm:text-base text-charcoal/80 mt-3 leading-relaxed">
+                Have old shirts, jeans, jackets, or veils you want redesigned? Reach out to our campus team or submit a custom redesign request using the form.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-forest/10">
+                <div class="w-10 h-10 rounded-xl bg-forest text-cream flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-forest text-sm">Location</h4>
+                  <p class="text-sm text-charcoal/80">Albukhary International University (AIU), Alor Setar, Kedah, Malaysia</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-forest/10">
+                <div class="w-10 h-10 rounded-xl bg-sage text-cream flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-forest text-sm">Email</h4>
+                  <p class="text-sm text-charcoal/80">hello@refashional.my</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-forest/10">
+                <div class="w-10 h-10 rounded-xl bg-denim text-cream flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-forest text-sm">Phone / WhatsApp</h4>
+                  <p class="text-sm text-charcoal/80">+60 12-345 6789</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-forest/10">
+                <div class="w-10 h-10 rounded-xl bg-forest/15 text-forest flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-forest text-sm">Operating Hours</h4>
+                  <p class="text-sm text-charcoal/80">Monday – Saturday, 9:00 AM – 6:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Redesign Request / Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" novalidate class="bg-cream rounded-3xl p-6 sm:p-8 border border-forest/10 shadow-sm space-y-5">
+              <h3 class="font-serif text-2xl font-bold text-forest">Custom Redesign Request / Enquiry</h3>
+
+              <!-- Contact Success Banner -->
+              <div id="contactSuccess" class="hidden p-4 rounded-xl bg-emerald-100 border border-emerald-300 text-forest text-sm font-medium">
+                Thank you! Your redesign request has been received. Our Re-Fashional team at AIU will contact you within 24 hours.
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contactName" class="block text-sm font-semibold text-forest mb-1.5">Full Name *</label>
+                  <input id="contactName" type="text" placeholder="e.g., Aina Sofea" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/20 focus:border-forest focus:ring-2 focus:ring-forest/10 outline-none text-sm" />
+                  <p id="contactNameErr" class="hidden text-xs text-red-600 mt-1 font-medium">Please enter your full name.</p>
+                </div>
+                <div>
+                  <label for="contactEmail" class="block text-sm font-semibold text-forest mb-1.5">Email Address *</label>
+                  <input id="contactEmail" type="email" placeholder="e.g., aina@student.aiu.edu.my" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/20 focus:border-forest focus:ring-2 focus:ring-forest/10 outline-none text-sm" />
+                  <p id="contactEmailErr" class="hidden text-xs text-red-600 mt-1 font-medium">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="garmentType" class="block text-sm font-semibold text-forest mb-1.5">Garment Type *</label>
+                <select id="garmentType" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/20 focus:border-forest focus:ring-2 focus:ring-forest/10 outline-none text-sm">
+                  <option value="">-- Select a garment or service --</option>
+                  <option value="Jeans / Denim Pants">Jeans / Denim Pants</option>
+                  <option value="Jacket / Shirt">Jacket / Shirt</option>
+                  <option value="Veil / Headscarf">Veil / Headscarf</option>
+                  <option value="Tote Bag / Accessories">Tote Bag / Accessories</option>
+                  <option value="General Enquiry">General Enquiry</option>
+                </select>
+                <p id="garmentTypeErr" class="hidden text-xs text-red-600 mt-1 font-medium">Please select a garment type.</p>
+              </div>
+
+              <div>
+                <label for="contactMessage" class="block text-sm font-semibold text-forest mb-1.5">Redesign Request / Message *</label>
+                <textarea id="contactMessage" rows="4" placeholder="Describe your desired patches, fabric combinations, hand-painted artwork, or general question..." class="w-full px-4 py-3 rounded-xl bg-white border border-forest/20 focus:border-forest focus:ring-2 focus:ring-forest/10 outline-none text-sm resize-y"></textarea>
+                <p id="contactMessageErr" class="hidden text-xs text-red-600 mt-1 font-medium">Please describe your request (minimum 10 characters).</p>
+              </div>
+
+              <button type="submit" class="w-full bg-forest hover:bg-sage text-cream font-semibold py-3.5 px-6 rounded-full shadow-md transition-colors">
+                Submit Redesign Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-forest text-cream py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>
+        <p class="font-serif font-bold text-lg">Re-Fashional</p>
+        <p class="text-cream/70 text-xs mt-0.5">FCC135 — Introduction to Web Programming • Sustainable Social Business</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-cream/80 text-xs sm:text-sm">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#about" class="hover:text-white transition-colors">About Us</a>
+        <a href="#products" class="hover:text-white transition-colors">Products</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </div>
+      <p class="text-xs text-cream/60">&copy; 2026 Re-Fashional. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT DETAILS MODAL ==================== -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-fade bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-forest/10 max-h-[90vh] overflow-y-auto">
+      <div class="grid md:grid-cols-2">
+        <!-- Product SVG Image Container -->
+        <div id="modalImage" class="bg-gradient-to-br from-softmint to-cream p-6 flex items-center justify-center min-h-[240px]"></div>
+
+        <!-- Product Details Content -->
+        <div class="p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <span id="modalCategory" class="px-2.5 py-1 rounded-full bg-softmint text-forest text-[11px] font-bold uppercase tracking-wide"></span>
+              <button id="closeModalBtn" type="button" class="p-1.5 rounded-full hover:bg-gray-100 text-charcoal" aria-label="Close Product Details">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+              </button>
+            </div>
+            <h3 id="modalTitle" class="font-serif text-2xl font-bold text-forest mt-3"></h3>
+            <p id="modalPrice" class="text-xl font-bold text-denim mt-1"></p>
+            <p id="modalDesc" class="text-sm text-charcoal/80 mt-3 leading-relaxed"></p>
+            <div class="mt-4 p-3 rounded-xl bg-cream border border-forest/10">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-sage">Sustainability Impact</p>
+              <p id="modalImpact" class="text-xs text-charcoal/80 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="pt-2 space-y-3">
+            <!-- Quantity Selector inside Modal -->
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-forest">Quantity</span>
+              <div class="flex items-center border border-forest/20 rounded-full bg-cream">
+                <button id="modalQtyMinus" type="button" class="w-8 h-8 flex items-center justify-center text-forest font-bold hover:bg-forest/10 rounded-full" aria-label="Decrease quantity">−</button>
+                <span id="modalQtyVal" class="w-8 text-center text-sm font-bold">1</span>
+                <button id="modalQtyPlus" type="button" class="w-8 h-8 flex items-center justify-center text-forest font-bold hover:bg-forest/10 rounded-full" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <button id="modalAddToCartBtn" type="button" class="w-full bg-forest hover:bg-sage text-cream font-semibold py-3 rounded-full shadow-md transition-colors">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+  <div id="cartOverlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"></div>
+  <aside id="cartDrawer" class="cart-drawer fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl translate-x-full flex flex-col" aria-label="Shopping Cart">
+    <!-- Cart Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-forest/10 bg-cream">
+      <div class="flex items-center gap-2">
+        <h3 class="font-serif text-xl font-bold text-forest">Your Cart</h3>
+        <span id="drawerCartCount" class="px-2 py-0.5 text-xs font-bold rounded-full bg-forest text-cream">0</span>
+      </div>
+      <button id="closeCartBtn" type="button" class="p-2 rounded-full hover:bg-forest/10 text-forest" aria-label="Close Cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Body: Cart Items OR Checkout Form -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-5">
+      <!-- Empty Cart State -->
+      <div id="emptyCartMsg" class="text-center py-12 space-y-3">
+        <div class="w-16 h-16 rounded-full bg-softmint text-sage mx-auto flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        </div>
+        <p class="font-semibold text-forest">Your cart is empty</p>
+        <p class="text-xs text-charcoal/70">Explore our upcycled collection and give old garments a new purpose.</p>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsList" class="space-y-4"></div>
+
+      <!-- Checkout / Order Form (Hidden until Proceed to Checkout clicked) -->
+      <form id="checkoutForm" novalidate class="hidden pt-4 border-t border-forest/15 space-y-4">
+        <div class="flex items-center justify-between">
+          <h4 class="font-serif text-lg font-bold text-forest">Checkout Details</h4>
+          <button id="backToCartBtn" type="button" class="text-xs font-semibold text-denim hover:underline">Edit Items</button>
+        </div>
+
+        <div>
+          <label for="coName" class="block text-xs font-semibold text-forest mb-1">Full Name *</label>
+          <input id="coName" type="text" placeholder="e.g., Muhammad Haris" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/20 text-sm focus:border-forest outline-none" />
+          <p id="coNameErr" class="hidden text-xs text-red-600 mt-1">Full name is required.</p>
+        </div>
+
+        <div>
+          <label for="coEmail" class="block text-xs font-semibold text-forest mb-1">Email Address *</label>
+          <input id="coEmail" type="email" placeholder="e.g., haris@student.aiu.edu.my" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/20 text-sm focus:border-forest outline-none" />
+          <p id="coEmailErr" class="hidden text-xs text-red-600 mt-1">Enter a valid email address.</p>
+        </div>
+
+        <div>
+          <label for="coPhone" class="block text-xs font-semibold text-forest mb-1">Phone Number *</label>
+          <input id="coPhone" type="tel" placeholder="e.g., 0123456789" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/20 text-sm focus:border-forest outline-none" />
+          <p id="coPhoneErr" class="hidden text-xs text-red-600 mt-1">Enter a valid phone number (9–13 digits).</p>
+        </div>
+
+        <div>
+          <label for="coAddress" class="block text-xs font-semibold text-forest mb-1">Delivery / Pickup Address (AIU or Alor Setar) *</label>
+          <textarea id="coAddress" rows="2" placeholder="Hostel Block / Faculty at AIU, or Alor Setar address" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/20 text-sm focus:border-forest outline-none"></textarea>
+          <p id="coAddressErr" class="hidden text-xs text-red-600 mt-1">Please provide a pickup or delivery address.</p>
+        </div>
+
+        <div>
+          <label for="coPayment" class="block text-xs font-semibold text-forest mb-1">Payment Method *</label>
+          <select id="coPayment" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/20 text-sm focus:border-forest outline-none">
+            <option value="">-- Select Payment Method --</option>
+            <option value="QR / DuitNow">DuitNow / QR Pay</option>
+            <option value="Online Banking (FPX)">Online Banking (FPX)</option>
+            <option value="Cash on Campus Pickup">Cash on Campus Pickup (AIU)</option>
+          </select>
+          <p id="coPaymentErr" class="hidden text-xs text-red-600 mt-1">Please choose a payment method.</p>
+        </div>
+
+        <button type="submit" class="w-full bg-sage hover:bg-forest text-cream font-semibold py-3 rounded-full shadow-md transition-colors">
+          Confirm Order
+        </button>
+      </form>
+    </div>
+
+    <!-- Cart Footer (Total & Proceed Button) -->
+    <div id="cartFooter" class="hidden px-6 py-4 border-t border-forest/10 bg-cream space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-charcoal/75">Subtotal</span>
+        <span id="cartSubtotal" class="font-semibold text-forest">RM 0.00</span>
+      </div>
+      <div class="flex items-center justify-between text-base font-bold text-forest pt-2 border-t border-forest/10">
+        <span>Total</span>
+        <span id="cartTotal">RM 0.00</span>
+      </div>
+      <button id="proceedCheckoutBtn" type="button" class="w-full bg-forest hover:bg-sage text-cream font-semibold py-3 rounded-full shadow-md transition-colors">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== ORDER CONFIRMATION MODAL ==================== -->
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="modal-fade bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-forest/10 space-y-4">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-sage mx-auto flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-forest">Order Confirmed!</h3>
+      <p id="receiptSummary" class="text-sm text-charcoal/80 leading-relaxed"></p>
+      <div class="p-3.5 rounded-xl bg-cream border border-forest/10 text-xs text-charcoal/75">
+        Thank you for supporting sustainable fashion and reducing textile waste in Alor Setar.
+      </div>
+      <button id="closeReceiptBtn" type="button" class="w-full bg-forest hover:bg-sage text-cream font-semibold py-3 rounded-full transition-colors">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-forest text-cream text-sm font-medium px-5 py-2.5 rounded-full shadow-xl transition-all"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * Product Catalogue Data (Strictly aligned with Part A of Re-Fashional Report)
+     * Uses crisp inline SVG graphics so every image loads reliably offline & online.
+     */
+    const products = [
+      {
+        id: 1,
+        name: 'Hand-Painted Starry Denim Pocket Jeans',
+        category: 'Upcycled Clothing',
+        price: 45.00,
+        description: 'Pre-loved vintage denim jeans restored with custom hand-painted starry-night pocket artwork using eco-friendly fabric paints.',
+        impact: 'Saves approx. 0.7 kg of denim from landfills and reduces water usage compared to producing new jeans.',
+        svg: `<svg viewBox="0 0 240 200" class="w-full h-full"><rect width="240" height="200" rx="16" fill="#E8F1EC"/><path d="M72 30 H168 L176 172 H132 L120 96 L108 172 H64 Z" fill="#3D5A80"/><path d="M76 42 H164" stroke="#E9ECE4" stroke-dasharray="4 3" stroke-width="2"/><rect x="130" y="54" width="30" height="32" rx="4" fill="#1B4332"/><circle cx="141" cy="65" r="3" fill="#FDE047"/><circle cx="152" cy="62" r="2" fill="#FFF"/><path d="M133 78 Q145 70 157 78" stroke="#93C5FD" stroke-width="2" fill="none"/></svg>`
+      },
+      {
+        id: 2,
+        name: 'Patchwork Vintage Denim Jacket',
+        category: 'Upcycled Clothing',
+        price: 65.00,
+        description: 'Classic jacket redesigned with contrasting recycled denim patches, decorative stitching, and leftover woven fabric panels.',
+        impact: 'Extends the life of multiple discarded garments by combining offcuts into one durable statement piece.',
+        svg: `<svg viewBox="0 0 240 200" class="w-full h-full"><rect width="240" height="200" rx="16" fill="#E9ECE4"/><path d="M65 55 L92 36 H148 L175 55 L195 128 L168 134 L158 84 V168 H82 V84 L72 134 L45 128 Z" fill="#3D5A80"/><rect x="92" y="72" width="24" height="26" rx="3" fill="#40916C"/><rect x="126" y="106" width="22" height="28" rx="3" fill="#1B4332"/><line x1="120" y1="36" x2="120" y2="168" stroke="#F8F9F4" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: 3,
+        name: 'Upcycled Denim Pearl Drop Earrings',
+        category: 'Fashion Accessories',
+        price: 15.00,
+        description: 'Lightweight handmade drop earrings crafted from salvaged denim hem strips accented with faux pearl beads and hypoallergenic hooks.',
+        impact: 'Zero-waste accessory made entirely from leftover denim seams that would otherwise be discarded.',
+        svg: `<svg viewBox="0 0 240 200" class="w-full h-full"><rect width="240" height="200" rx="16" fill="#F2F4EE"/><path d="M88 45 C88 30, 98 30, 98 45" fill="none" stroke="#64748B" stroke-width="3"/><rect x="81" y="48" width="24" height="96" rx="6" fill="#3D5A80"/><circle cx="93" cy="68" r="5" fill="#FFF"/><circle cx="93" cy="88" r="5" fill="#FFF"/><circle cx="93" cy="108" r="5" fill="#FFF"/><circle cx="93" cy="128" r="5" fill="#FFF"/><path d="M142 45 C142 30, 152 30, 152 45" fill="none" stroke="#64748B" stroke-width="3"/><rect x="135" y="48" width="24" height="96" rx="6" fill="#3D5A80"/><circle cx="147" cy="68" r="5" fill="#FFF"/><circle cx="147" cy="88" r="5" fill="#FFF"/><circle cx="147" cy="108" r="5" fill="#FFF"/><circle cx="147" cy="128" r="5" fill="#FFF"/></svg>`
+      },
+      {
+        id: 4,
+        name: 'Braided Denim & Wooden Bead Bracelet',
+        category: 'Fashion Accessories',
+        price: 18.00,
+        description: 'Wrap-style bracelet braided from soft frayed denim strips paired with warm earth-toned wooden and ceramic beads.',
+        impact: 'Repurposes small denim scraps into a durable, everyday campus accessory with natural accents.',
+        svg: `<svg viewBox="0 0 240 200" class="w-full h-full"><rect width="240" height="200" rx="16" fill="#E8F1EC"/><ellipse cx="120" cy="102" rx="68" ry="52" fill="none" stroke="#3D5A80" stroke-width="14"/><ellipse cx="120" cy="102" rx="68" ry="52" fill="none" stroke="#F8F9F4" stroke-dasharray="6 6" stroke-width="2"/><circle cx="72" cy="68" r="12" fill="#B45309"/><circle cx="120" cy="154" r="13" fill="#40916C"/><circle cx="168" cy="68" r="11" fill="#1B4332"/></svg>`
+      },
+      {
+        id: 5,
+        name: 'Denim Flower Statement Earrings',
+        category: 'Fashion Accessories',
+        price: 16.00,
+        description: 'Hand-folded floral statement earrings sculpted from stiffened recycled denim offcuts for a bold, eco-chic look.',
+        impact: 'Transforms tiny unusable fabric trimmings into wearable art.',
+        svg: `<svg viewBox="0 0 240 200" class="w-full h-full"><rect width="240" height="200" rx="16" fill="#E9ECE4"/><g transform="translate(82,102)"><circle cx="0" cy="-22" r="14" fill="#3D5A80"/><circle cx="21" cy="-7" r="14" fill="#4E6E96"/><circle cx="13" cy="18" r="14" fill="#3D5A80"/><circle cx="-13" cy="18" r="14" fill="#4E6E96"/><circle cx="-21" cy="-7" r="14" fill="#3D5A80"/><circle cx="0" cy="0" r="8" fill="#E8F1EC"/></g><g transform="translate(160,102)"><circle cx="0" cy="-22" r="14" fill="#4E6E96"/><circle cx="21" cy="-7" r="14" fill="#3D5A80"/><circle cx="13" cy="18" r="14" fill="#4E6E96"/><circle cx="-13" cy="18" r="14" fill="#3D5A80"/><circle cx="-21" cy="-7" r="14" fill="#4E6E96"/><circle cx="0" cy="0" r="8" fill="#E8F1EC"/></g></svg>`
+      },
+      {
+        id: 6,
+        name: 'Upcycled Fabric Scrunchie & Headband Set',
+        category: 'Fashion Accessories',
+        price: 12.00,
+        description: 'Soft, hair-friendly matching scrunchie and twisted headband set sewn from leftover cotton shirts and patterned fabrics.',
+        impact: 'Budget-friendly student favourite that keeps soft cotton offcuts out of landfill waste.',
+        svg: `<svg viewBox="0 0 240 200" class="w-full h-full"><rect width="240" height="200" rx="16" fill="#F2F4EE"/><circle cx="90" cy="105" r="38" fill="none" stroke="#40916C" stroke-width="20"/><circle cx="90" cy="105" r="38" fill="none" stroke="#1B4332" stroke-dasharray="10 8" stroke-width="3"/><path d="M135 125 A42 52 0 0 1 195 125" fill="none" stroke="#3D5A80" stroke-width="14" stroke-linecap="round"/><rect x="155" y="64" width="22" height="14" rx="5" fill="#1B4332"/></svg>`
+      },
+      {
+        id: 7,
+        name: 'Re-Worked Patchwork Denim Tote Bag',
+        category: 'Upcycled Bags',
+        price: 28.00,
+        description: 'Sturdy everyday campus tote bag stitched from retired jeans and shirts, roomy enough for laptops, books, and groceries.',
+        impact: 'Replaces single-use plastic bags while recycling approximately 0.5 kg of heavyweight denim.',
+        svg: `<svg viewBox="0 0 240 200" class="w-full h-full"><rect width="240" height="200" rx="16" fill="#E8F1EC"/><path d="M88 68 C88 32, 152 32, 152 68" fill="none" stroke="#1B4332" stroke-width="8" stroke-linecap="round"/><rect x="66" y="66" width="108" height="106" rx="10" fill="#3D5A80"/><rect x="78" y="80" width="42" height="40" rx="4" fill="#4E6E96"/><rect x="124" y="80" width="38" height="40" rx="4" fill="#40916C"/><rect x="78" y="124" width="84" height="34" rx="4" fill="#1B4332"/></svg>`
+      },
+      {
+        id: 8,
+        name: 'Redesigned Eco-Lace Veil',
+        category: 'Upcycled Veils',
+        price: 35.00,
+        description: 'Graceful redesigned veil created from suitable leftover sheer fabrics, delicately trimmed with upcycled lace and pearl details.',
+        impact: 'Promotes circular modest fashion by revitalising leftover occasion textiles.',
+        svg: `<svg viewBox="0 0 240 200" class="w-full h-full"><rect width="240" height="200" rx="16" fill="#F2F4EE"/><path d="M120 34 C72 34, 52 94, 48 166 Q120 144 192 166 C188 94, 168 34, 120 34 Z" fill="#D8E2DC" stroke="#40916C" stroke-width="2"/><path d="M62 152 Q120 132 178 152" fill="none" stroke="#FFF" stroke-dasharray="5 4" stroke-width="4"/><circle cx="120" cy="48" r="6" fill="#40916C"/></svg>`
+      },
+      {
+        id: 9,
+        name: 'Customised Garment Redesign Service',
+        category: 'Customised Items',
+        price: 25.00,
+        description: 'Bring your own old shirt, jeans, jacket, or veil. We add patches, fabric combinations, embroidery, or hand-painted art to your style.',
+        impact: 'Direct clothing lifespan extension—refreshing what you already own instead of buying new.',
+        svg: `<svg viewBox="0 0 240 200" class="w-full h-full"><rect width="240" height="200" rx="16" fill="#E9ECE4"/><circle cx="120" cy="100" r="62" fill="#1B4332"/><path d="M90 130 L146 74" stroke="#F8F9F4" stroke-width="8" stroke-linecap="round"/><path d="M142 66 L154 78" stroke="#40916C" stroke-width="8" stroke-linecap="round"/><circle cx="96" cy="78" r="14" fill="none" stroke="#E8F1EC" stroke-width="4"/><circle cx="144" cy="126" r="14" fill="none" stroke="#E8F1EC" stroke-width="4"/></svg>`
+      }
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let cart = [];
+    let currentModalProduct = null;
+    let currentModalQty = 1;
+
+    // Helper: Currency Formatter
+    const formatRM = (num) => `RM ${num.toFixed(2)}`;
+
+    // Helper: Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    // ==================== RENDER PRODUCTS ====================
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = activeCategory === 'All'
+        ? products
+        : products.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="product-card bg-white rounded-3xl border border-forest/10 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+          <button type="button" onclick="openProductModal(${product.id})" class="w-full text-left overflow-hidden bg-cream p-4 focus:outline-none">
+            <div class="product-svg-wrap aspect-[6/5] w-full flex items-center justify-center">
+              ${product.svg}
+            </div>
+          </button>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-softmint text-forest text-[11px] font-bold uppercase tracking-wide">${product.category}</span>
+              <h3 class="font-serif text-lg font-bold text-forest mt-2.5 leading-snug">
+                <button type="button" onclick="openProductModal(${product.id})" class="text-left hover:text-sage transition-colors">
+                  ${product.name}
+                </button>
+              </h3>
+              <p class="text-base font-bold text-denim mt-1">${formatRM(product.price)}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-2">
+              <button type="button" onclick="openProductModal(${product.id})" class="py-2.5 px-3 rounded-full border border-forest/20 text-forest text-xs font-semibold hover:bg-softmint transition-colors">
+                View Details
+              </button>
+              <button type="button" onclick="addToCart(${product.id}, 1)" class="py-2.5 px-3 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-sage transition-colors shadow-sm">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Category Filter Event Listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal border border-forest/15 hover:border-forest transition-all';
+        });
+        btn.className = 'filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-forest text-cream shadow-sm transition-all';
+        renderProducts();
+      });
+    });
+
+    // ==================== PRODUCT DETAILS MODAL ====================
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      currentModalProduct = product;
+      currentModalQty = 1;
+
+      document.getElementById('modalImage').innerHTML = product.svg;
+      document.getElementById('modalCategory').textContent = product.category;
+      document.getElementById('modalTitle').textContent = product.name;
+      document.getElementById('modalPrice').textContent = formatRM(product.price);
+      document.getElementById('modalDesc').textContent = product.description;
+      document.getElementById('modalImpact').textContent = product.impact;
+      document.getElementById('modalQtyVal').textContent = '1';
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeProductModal);
+    document.getElementById('productModal').addEventListener('click', (e) => {
+      if (e.target.id === 'productModal') closeProductModal();
+    });
+
+    document.getElementById('modalQtyMinus').addEventListener('click', () => {
+      if (currentModalQty > 1) {
+        currentModalQty--;
+        document.getElementById('modalQtyVal').textContent = currentModalQty;
+      }
+    });
+
+    document.getElementById('modalQtyPlus').addEventListener('click', () => {
+      currentModalQty++;
+      document.getElementById('modalQtyVal').textContent = currentModalQty;
+    });
+
+    document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+      if (currentModalProduct) {
+        addToCart(currentModalProduct.id, currentModalQty);
+        closeProductModal();
+      }
+    });
+
+    // ==================== SHOPPING CART FUNCTIONALITY ====================
+    function addToCart(productId, qty = 1) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, svg: product.svg, qty });
+      }
+      updateCartUI();
+      showToast(`Added "${product.name}" to cart`);
+    }
+
+    function updateItemQty(productId, change) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += change;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById('cartBadge').textContent = totalItems;
+      document.getElementById('drawerCartCount').textContent = totalItems;
+      document.getElementById('cartSubtotal').textContent = formatRM(totalPrice);
+      document.getElementById('cartTotal').textContent = formatRM(totalPrice);
+
+      const list = document.getElementById('cartItemsList');
+      const emptyMsg = document.getElementById('emptyCartMsg');
+      const footer = document.getElementById('cartFooter');
+      const checkoutForm = document.getElementById('checkoutForm');
+
+      if (cart.length === 0) {
+        emptyMsg.classList.remove('hidden');
+        footer.classList.add('hidden');
+        checkoutForm.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      emptyMsg.classList.add('hidden');
+      footer.classList.remove('hidden');
+
+      list.innerHTML = cart.map(item => `
+        <div class="flex gap-3.5 p-3 rounded-2xl bg-cream border border-forest/10">
+          <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-white border border-forest/10 p-1">
+            ${item.svg}
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="text-sm font-bold text-forest truncate">${item.name}</h4>
+            <p class="text-xs font-semibold text-denim mt-0.5">${formatRM(item.price)} each</p>
+            <div class="flex items-center justify-between mt-2">
+              <div class="flex items-center border border-forest/20 rounded-full bg-white">
+                <button type="button" onclick="updateItemQty(${item.id}, -1)" class="w-6 h-6 text-xs font-bold text-forest hover:bg-softmint rounded-full" aria-label="Decrease quantity">−</button>
+                <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+                <button type="button" onclick="updateItemQty(${item.id}, 1)" class="w-6 h-6 text-xs font-bold text-forest hover:bg-softmint rounded-full" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" onclick="removeFromCart(${item.id})" class="text-xs font-semibold text-red-600 hover:underline flex items-center gap-1" aria-label="Remove item">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Cart Drawer Open / Close
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+
+    function openCart() {
+      cartOverlay.classList.remove('hidden');
+      cartDrawer.classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      cartOverlay.classList.add('hidden');
+      cartDrawer.classList.add('translate-x-full');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // Toggle Checkout Form inside Cart Drawer
+    document.getElementById('proceedCheckoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('proceedCheckoutBtn').classList.add('hidden');
+      document.getElementById('checkoutForm').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('backToCartBtn').addEventListener('click', () => {
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('proceedCheckoutBtn').classList.remove('hidden');
+    });
+
+    // ==================== FORM VALIDATION: CHECKOUT FORM ====================
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[0-9+\-\s]{9,15}$/;
+
+    function toggleError(id, show) {
+      const el = document.getElementById(id);
+      if (show) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast('Your cart is empty!');
+        return;
+      }
+
+      const name = document.getElementById('coName').value.trim();
+      const email = document.getElementById('coEmail').value.trim();
+      const phone = document.getElementById('coPhone').value.trim();
+      const address = document.getElementById('coAddress').value.trim();
+      const payment = document.getElementById('coPayment').value;
+
+      let valid = true;
+      toggleError('coNameErr', name.length < 2);
+      if (name.length < 2) valid = false;
+
+      toggleError('coEmailErr', !emailRegex.test(email));
+      if (!emailRegex.test(email)) valid = false;
+
+      toggleError('coPhoneErr', !phoneRegex.test(phone));
+      if (!phoneRegex.test(phone)) valid = false;
+
+      toggleError('coAddressErr', address.length < 5);
+      if (address.length < 5) valid = false;
+
+      toggleError('coPaymentErr', payment === '');
+      if (payment === '') valid = false;
+
+      if (!valid) return;
+
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const orderNum = 'RF-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('receiptSummary').innerHTML = `
+        Order <strong>${orderNum}</strong> for <strong>${name}</strong> has been placed successfully.<br/>
+        Total Amount: <strong class="text-forest">${formatRM(totalPrice)}</strong><br/>
+        Payment: <strong>${payment}</strong><br/>
+        We will send confirmation details to <strong>${email}</strong>.
+      `;
+
+      // Reset cart & form
+      cart = [];
+      updateCartUI();
+      document.getElementById('checkoutForm').reset();
+      document.getElementById('proceedCheckoutBtn').classList.remove('hidden');
+      closeCart();
+      document.getElementById('receiptModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeReceiptBtn').addEventListener('click', () => {
+      document.getElementById('receiptModal').classList.add('hidden');
+    });
+
+    // ==================== FORM VALIDATION: CONTACT / REDESIGN FORM ====================
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const garment = document.getElementById('garmentType').value;
+      const message = document.getElementById('contactMessage').value.trim();
+
+      let valid = true;
+      toggleError('contactNameErr', name.length < 2);
+      if (name.length < 2) valid = false;
+
+      toggleError('contactEmailErr', !emailRegex.test(email));
+      if (!emailRegex.test(email)) valid = false;
+
+      toggleError('garmentTypeErr', garment === '');
+      if (garment === '') valid = false;
+
+      toggleError('contactMessageErr', message.length < 10);
+      if (message.length < 10) valid = false;
+
+      if (!valid) return;
+
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      document.getElementById('contactForm').reset();
+      showToast('Redesign request submitted!');
+    });
+
+    // ==================== MOBILE MENU TOGGLE ====================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOpen = document.getElementById('menuIconOpen');
+    const menuClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuOpen.classList.toggle('hidden', !isHidden);
+      menuClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpen.classList.remove('hidden');
+        menuClose.classList.add('hidden');
+      });
+    });
+
+    // Initial render
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
